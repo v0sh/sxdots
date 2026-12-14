@@ -1,5 +1,5 @@
 #!/bin/sh
-# Set XDG_RUNTIME_DIR (Pipewire)
+# Set XDG_RUNTIME_DIR
 export XDG_RUNTIME_DIR=/run/user/`id -u`
 
 # Add ~/.local/bin to PATH
