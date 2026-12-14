@@ -1,0 +1,28 @@
+#!/bin/sh
+# Start D-Bus session
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+	eval $(dbus-launch --sh-syntax --exit-with-session)
+fi
+
+# Set runlevel
+openrc -U xorg
+
+# Set screen resolution, refresh rate and orientation
+xrandr --output DisplayPort-0 --mode 1920x1080 --rate 180 --pos 1080x800 --primary --output HDMI-A-0 --mode 1920x1080 --rate 74.97 --pos 0x0 --rotate left;
+
+# Miscellaneous options
+xsetroot -cursor_name left_ptr & # Cursor theme
+xrdb $HOME/.config/x11/xresources &
+xset r rate 200 35 &
+
+# Startup applications
+wal -R &
+sxbar &
+redshift &
+xcompmgr -f -D 8 &
+xclip &
+unclutter-xfixes -b &
+xautolock -time 3 -locker $HOME/.config/scripts/lockscreen &
+xwallpaper --zoom $HOME/Pictures/wallpapers/flower.jpg &
+
+sxwm;
