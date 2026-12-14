@@ -1,0 +1,7 @@
+#!/bin/zsh
+
+walldir="$HOME/Pictures/wallpapers" 
+wall=$(nsxiv -otb $walldir)
+
+xwallpaper --zoom "$wall"
+wal -i "$wall" -n
