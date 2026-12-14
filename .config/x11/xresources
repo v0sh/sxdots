@@ -1,0 +1,8 @@
+Xcursor.theme: Bibata-Modern-Classic
+Xcursor.size: 24
+
+st.font: IBM Plex Mono:pixelsize=16
+
+! window padding
+st.borderpx: 8
+

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+wall=$(find "$HOME/Pictures/wallpapers" -type f | dmenu -i -l 25 -p "wall:")
+
+xwallpaper --zoom "$wall"
+wal -i "$wall" -n

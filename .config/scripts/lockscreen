@@ -1,0 +1,30 @@
+#!/bin/sh
+
+i3lock \
+--blur 5 \
+--bar-indicator \
+--bar-pos y+h \
+--bar-direction 1 \
+--bar-max-height 20 \
+--bar-base-width 20 \
+--bar-color 000000cc \
+--keyhl-color dfc2b2cc \
+--bar-periodic-step 20 \
+--bar-step 20 \
+--redraw-thread \
+--clock \
+--force-clock \
+--time-color ffffffff \
+--date-color ffffffff \
+--date-size 22 \
+--time-size 40 \
+--date-align 0 \
+--time-align 0 \
+--ringver-color 8800ff88 \
+--ringwrong-color dfc2b2ff \
+--status-pos x+5:y+h-16 \
+--verif-align 1 \
+--wrong-align 1 \
+--verif-color ffffffff \
+--wrong-color ffffffff \
+--modif-pos -50:-50

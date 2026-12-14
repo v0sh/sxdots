@@ -1,0 +1,18 @@
+#!/bin/sh -eu
+
+# Configuration
+YOUR_USER="ijs"
+YOUR_GROUP="ijs"
+
+XDG_RUNTIME_DIR=/run/user/`id -u $YOUR_USER`
+if [ $? -ne 0 ]
+then
+        echo "No such user $YOUR_USER"
+        exit 1
+fi
+
+# Delete existing directory, create a new one and set permissions
+rm -rf $XDG_RUNTIME_DIR
+mkdir -p $XDG_RUNTIME_DIR
+chown $YOUR_USER:$YOUR_GROUP $XDG_RUNTIME_DIR
+chmod 700 $XDG_RUNTIME_DIR
