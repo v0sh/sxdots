@@ -1,0 +1,11 @@
+alias \
+\
+v="nvim" \
+l="ls -lh --color=auto --group-directories-first" \
+ls="ls -Ah --color=auto --group-directories-first" \
+la="ls -lAh --color=auto --group-directories-first" \
+grep="grep --color=auto" \
+shell="exec $SHELL -l" \
+mv="mv -i" \
+df="df -h" \
+du="du -h -d 1" \
