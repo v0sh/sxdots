@@ -1,0 +1,61 @@
+# layout and style
+bottom_bar          : false
+height              : 19
+vertical_padding    : 0
+horizontal_padding  : 0
+text_padding        : 0
+border              : false
+border_width        : 2
+background_colour   : #000000
+foreground_colour   : #ffffff
+border_colour       : #ffe8e2
+font                : IBM Plex Mono
+font_size           : 14
+
+# modules
+module.0.name       : media
+#module.0.cmd        : playerctl metadata --format '{{title}} - {{artist}}' || echo 'No media playing'
+module.0.cmd				: printf 'media: ' & playerctl metadata --format "{{ trunc(artist,22) }} - {{ trunc(title,22) }}" || echo 'No media playing'
+module.0.enabled    : true
+module.0.interval   : 3
+
+module.1.name       : clock
+module.1.cmd        : printf 'time: ' & date '+%H:%M:%S'
+module.1.enabled    : true
+module.1.interval   : 1
+
+module.2.name       : date
+module.2.cmd        : printf 'date: ' & date '+%Y-%m-%d'
+module.2.enabled    : true
+module.2.interval   : 60
+
+module.3.name       : battery
+module.3.cmd        : printf 'bat: ' & cat /sys/class/power_supply/BAT0/capacity 2>/dev/null | sed 's/$/%/' || echo 'N/A'
+module.3.enabled    : false
+module.3.interval   : 30
+
+module.4.name       : volume
+module.4.cmd        : printf 'vol: ' & pactl get-sink-volume $(pactl get-default-sink) | grep -o '[0-9]*%' | head -1 || echo 'N/A'
+module.4.enabled    : true
+module.4.interval   : 1
+
+module.5.name       : cpu
+module.5.cmd        : printf 'cpu: ' & top -bn1 | awk '/^CPU:/ {print 100 - $8 "%"; exit}'
+module.5.enabled    : true
+module.5.interval   : 3
+
+module.6.name       : mem
+module.6.cmd        : printf 'mem: ' & free -h | awk '/^Mem/ { print $3 }' | sed s/i//g
+module.6.enabled    : true
+module.6.interval   : 3
+
+
+workspaces.labels              : I II III IV V
+workspaces.active_background   : #dfc2b2
+workspaces.active_foreground   : #ffffff
+workspaces.inactive_background : #000000
+workspaces.inactive_foreground : #ffffff
+workspaces.padding_left        : 5
+workspaces.padding_right       : 5
+workspaces.spacing             : 5
+workspaces.position            : left
